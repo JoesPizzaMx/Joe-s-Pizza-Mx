@@ -7,7 +7,9 @@
 <meta name="description" content="Menú completo de Joe's Pizza: especialidades al 2x1, Pizza Mega, Pizza de Dedos, Pizza Barra, paquetes y 18 especialidades. Descarga el menú en imagen.">
 <meta property="og:title" content="Menú de Joe's Pizza">
 <meta property="og:description" content="Especialidades al 2x1 desde $209. Servicio a domicilio sin costo extra.">
-<meta property="og:image" content="img/menu-joes-pizza.jpg">
+<meta property="og:image" content="https://www.joespizzamx.com/img/menu-joes-pizza.jpg">
+<meta property="og:url" content="https://www.joespizzamx.com/menu.html">
+<link rel="canonical" href="https://www.joespizzamx.com/menu.html">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="img/icono.png">
 <style>
@@ -57,16 +59,16 @@ h2 .rojo{color:var(--rojo)}
 .nota{color:#a8a8a8;font-size:.9rem;margin:4px 0 14px}
 .grid2x1{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .caja{background:var(--negro2);border-radius:16px;padding:8px 8px 12px;display:flex;flex-direction:column}
-.caja img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.caja img{width:100%;aspect-ratio:4/3;object-fit:contain;padding:10px;border-radius:10px;margin-bottom:8px;background:radial-gradient(circle at 50% 45%,#3d1515,#151010 75%);filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}
 .caja .txt{padding:0 6px;display:flex;flex-direction:column;flex:1}
 .caja b{font-size:1rem}
 .caja small{color:#a8a8a8;font-size:.82rem}
 .caja .precio{font-size:2.2rem;color:var(--amarillo);margin-top:auto;padding-top:4px}
 .etq{position:relative}
 .etq span{position:absolute;left:6px;top:6px;background:var(--amarillo);color:var(--negro);font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px}
-.especiales{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.especiales{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .fila{display:flex;gap:12px;background:var(--negro2);border-radius:16px;padding:10px;align-items:center}
-.fila img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none}
+.fila img{width:92px;height:92px;border-radius:12px;object-fit:contain;padding:6px;flex:none;background:radial-gradient(circle at 50% 45%,#3d1515,#151010 75%)}
 .fila .txt{flex:1;min-width:0}
 .fila b{display:block;font-size:1.02rem}
 .fila small{color:var(--gris);font-size:.82rem;line-height:1.4;display:block}
@@ -148,32 +150,33 @@ footer{text-align:center;color:var(--gris);font-size:.85rem;padding:30px 0 120px
 <h2 class="bebas">Especialidades <span class="rojo">al 2x1</span></h2>
 <p class="nota">Llévate 2 pizzas del mismo tamaño, de cualquier especialidad.</p>
 <div class="grid2x1">
-<div class="caja"><img src="img/pepperoni.webp" alt="Pizza de pepperoni" loading="lazy" width="900" height="900"><div class="txt"><b>2 Chicas</b><small>24 cm · 6 rebanadas</small><span class="precio bebas">$209</span></div></div>
-<div class="caja"><img src="img/pollo-bbq.webp" alt="Pizza de pollo BBQ" loading="lazy" width="900" height="900"><div class="txt"><b>2 Medianas</b><small>30 cm · 8 rebanadas</small><span class="precio bebas">$295</span></div></div>
-<div class="caja"><img src="img/joes-especial.webp" alt="Pizza Joe's Especial" loading="lazy" width="900" height="900"><div class="txt"><b>2 Grandes</b><small>35 cm · 8 rebanadas</small><span class="precio bebas">$359</span></div></div>
-<div class="caja"><img src="img/dedos-aguacate.webp" alt="Pizza familiar" loading="lazy" width="900" height="900"><div class="txt"><b>2 Familiares</b><small>42 cm · 12 rebanadas</small><span class="precio bebas">$439</span></div></div>
+<div class="caja"><img src="img/pizzas/chica-pepperoni.webp" alt="Pizza chica de pepperoni" loading="lazy"><div class="txt"><b>2 Chicas</b><small>24 cm · 6 rebanadas</small><span class="precio bebas">$209</span></div></div>
+<div class="caja"><img src="img/pizzas/mediana-carnes-frias.webp" alt="Pizza mediana de carnes frías" loading="lazy"><div class="txt"><b>2 Medianas</b><small>30 cm · 8 rebanadas</small><span class="precio bebas">$295</span></div></div>
+<div class="caja"><img src="img/pizzas/grande-pepperoni-especial.webp" alt="Pizza grande pepperoni especial" loading="lazy"><div class="txt"><b>2 Grandes</b><small>35 cm · 8 rebanadas</small><span class="precio bebas">$359</span></div></div>
+<div class="caja"><img src="img/pizzas/familiar-bienvenida.webp" alt="Pizza familiar bienvenida especial" loading="lazy"><div class="txt"><b>2 Familiares</b><small>42 cm · 12 rebanadas</small><span class="precio bebas">$439</span></div></div>
 </div>
 </section>
 
 <section id="especiales">
 <h2 class="bebas">Pizzas <span>especiales</span></h2>
-<p class="nota">Para compartir con toda la familia. Incluyen refresco.</p>
+<p class="nota">Para compartir con toda la familia.</p>
 <div class="especiales">
-<div class="fila"><img src="img/mega-cuatro.webp" alt="Pizza Mega" loading="lazy" width="900" height="900"><div class="txt"><b>Pizza Mega</b><small>35 x 52 cm · 24 rebanadas · 4 especialidades + refresco 1.75 L</small></div><span class="precio bebas">$409</span></div>
-<div class="fila"><img src="img/dedos-chorizo.webp" alt="Pizza de Dedos" loading="lazy" width="900" height="900"><div class="txt"><b>Pizza de Dedos</b><small>Familiar · 12 rebanadas · 2 especialidades + refresco 1.75 L</small></div><span class="precio bebas">$349</span></div>
-<div class="fila"><img src="img/mega-aguacate.webp" alt="Pizza Barra" loading="lazy" width="900" height="900"><div class="txt"><b>Pizza Barra</b><small>20 x 52 cm · 12 rebanadas · 2 especialidades + refresco de sabor 2 L</small></div><span class="precio bebas">$285</span></div>
+<div class="fila"><img src="img/pizzas/mega-pastor-bbq-ranchera-hawaiana.webp" alt="Pizza Mega" loading="lazy"><div class="txt"><b>Pizza Mega</b><small>35 x 52 cm · 24 rebanadas · 4 especialidades + refresco 1.75 L</small></div><span class="precio bebas">$409</span></div>
+<div class="fila"><img src="img/pizzas/dedos-pastor-premium.webp" alt="Pizza de Dedos" loading="lazy"><div class="txt"><b>Pizza de Dedos</b><small>Familiar · 12 rebanadas · 2 especialidades + refresco 1.75 L</small></div><span class="precio bebas">$349</span></div>
+<div class="fila"><img src="img/pizzas/barra-pepperoni.webp" alt="Pizza Barra" loading="lazy"><div class="txt"><b>Pizza Barra</b><small>20 x 52 cm · 12 rebanadas · 2 especialidades + refresco de sabor 2 L</small></div><span class="precio bebas">$285</span></div>
+<div class="fila"><img src="img/pizzas/corazon-hawaiana.webp" alt="Pizza Corazón" loading="lazy"><div class="txt"><b>Pizza Corazón</b><small>En forma de corazón · con orilla · 1 especialidad</small></div><span class="precio bebas">$249</span></div>
 </div>
-<p class="queso">Todas con orilla rellena de queso Philadelphia.</p>
+<p class="queso">Mega, Dedos y Barra con orilla rellena de queso Philadelphia.</p>
 </section>
 
 <section id="paquetes">
 <h2 class="bebas">Paquetes</h2>
 <p class="nota">La forma más fácil de resolver la comida o la cena.</p>
 <div class="paquetes">
-<div class="caja"><div class="etq"><img src="img/pepperoni.webp" alt="Pizza de pepperoni" loading="lazy" width="900" height="900"><span>Paquete 1</span></div><div class="txt"><p>1 pizza grande Hawaiana o Pepperoni</p><span class="precio bebas">$179</span></div></div>
-<div class="caja"><div class="etq"><img src="img/pollo-bbq.webp" alt="Pizza de pollo BBQ" loading="lazy" width="900" height="900"><span>Paquete 2</span></div><div class="txt"><p>1 grande de cualquier especialidad + refresco Mundet 2 L + papas a la francesa</p><span class="precio bebas">$319</span></div></div>
-<div class="caja"><div class="etq"><img src="img/mega-surtida.webp" alt="Pizzas surtidas" loading="lazy" width="900" height="900"><span>Paquete 3</span></div><div class="txt"><p>3 pizzas grandes de cualquier especialidad + refresco 2 L</p><span class="precio bebas">$465</span></div></div>
-<div class="caja"><div class="etq"><img src="img/dedos-aguacate.webp" alt="Pizza familiar" loading="lazy" width="900" height="900"><span>Paquete 4</span></div><div class="txt"><p>1 familiar de cualquier especialidad + spaghetti gratinado + refresco 2 L</p><span class="precio bebas">$359</span></div></div>
+<div class="caja"><div class="etq"><img src="img/pizzas/grande-pepperoni.webp" alt="Pizza de pepperoni" loading="lazy"><span>Paquete 1</span></div><div class="txt"><p>1 pizza grande Hawaiana o Pepperoni</p><span class="precio bebas">$179</span></div></div>
+<div class="caja"><div class="etq"><img src="img/pizzas/grande-pastor.webp" alt="Pizza al pastor" loading="lazy"><span>Paquete 2</span></div><div class="txt"><p>1 grande de cualquier especialidad + refresco Mundet 2 L + papas a la francesa</p><span class="precio bebas">$319</span></div></div>
+<div class="caja"><div class="etq"><img src="img/pizzas/grande-cubana.webp" alt="Pizza cubana" loading="lazy"><span>Paquete 3</span></div><div class="txt"><p>3 pizzas grandes de cualquier especialidad + refresco 2 L</p><span class="precio bebas">$465</span></div></div>
+<div class="caja"><div class="etq"><img src="img/pizzas/familiar-bienvenida.webp" alt="Pizza familiar" loading="lazy"><span>Paquete 4</span></div><div class="txt"><p>1 familiar de cualquier especialidad + spaghetti gratinado + refresco 2 L</p><span class="precio bebas">$359</span></div></div>
 </div>
 </section>
 

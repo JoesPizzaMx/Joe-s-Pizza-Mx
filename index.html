@@ -7,7 +7,9 @@
 <meta name="description" content="Pizzas al 2x1, Pizza Mega, Pizza de Dedos y Pizza Barra con orilla rellena de queso. Servicio a domicilio sin costo extra en Col. Agua Azul, Nezahualcóyotl. Abierto de 12:00 pm a 10:30 pm.">
 <meta property="og:title" content="Joe's Pizza | Pizzas al 2x1 en Agua Azul, Neza">
 <meta property="og:description" content="Especialidades al 2x1 y servicio a domicilio sin costo extra. Arma tu pedido y envíalo por WhatsApp.">
-<meta property="og:image" content="img/compartir.jpg">
+<meta property="og:image" content="https://www.joespizzamx.com/img/compartir.jpg">
+<meta property="og:url" content="https://www.joespizzamx.com/">
+<link rel="canonical" href="https://www.joespizzamx.com/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="img/icono.png">
@@ -85,9 +87,18 @@ nav a:hover{color:var(--amarillo)}
 .carrusel::-webkit-scrollbar{display:none}
 .producto{flex:none;width:290px;scroll-snap-align:start;background:var(--negro2);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;animation:entrar .35s ease both}
 @keyframes entrar{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.producto .foto{position:relative}
-.producto .foto img{width:100%;aspect-ratio:1/0.85;object-fit:cover}
-.producto .foto span{position:absolute;top:12px;left:12px;background:var(--rojo);font-size:.75rem;font-weight:800;padding:5px 11px;border-radius:999px}
+.producto .foto{position:relative;height:270px;overflow:hidden;flex:none;background:radial-gradient(circle at 50% 42%,#3d1515 0%,#1b1111 62%,#141010 100%)}
+.producto .foto>span{position:absolute;top:12px;left:12px;z-index:2;background:var(--rojo);font-size:.75rem;font-weight:800;padding:5px 11px;border-radius:999px}
+.fotos{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.fotos::-webkit-scrollbar{display:none}
+.fotos figure{flex:none;width:100%;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:30px 14px 30px}
+.fotos img{max-width:90%;max-height:185px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 22px 16px rgba(0,0,0,.6));animation:flotar 3.4s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
+.fotos figure:nth-child(2n) img{animation-delay:-1.7s}
+.fotos figcaption{font-size:.8rem;font-weight:800;color:var(--amarillo);background:rgba(0,0,0,.45);padding:3px 10px;border-radius:999px;text-align:center;max-width:92%}
+.puntos{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:2px;z-index:2}
+.puntos button{width:26px;height:26px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.puntos button i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:.2s}
+.puntos button.activo i{background:var(--amarillo);width:18px;border-radius:4px}
 .producto .cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .producto .titulo{font-size:2rem}
 .producto p{color:#d4d4d4;font-size:.92rem;line-height:1.4;flex:1}
@@ -419,11 +430,13 @@ const ESPECIALIDADES = [
   { nombre: "Clásica", ingredientes: "Champiñón, cebolla, pimiento verde, pepperoni y aceitunas" }
 ];
 
+const F = (archivo, esp) => ({ src: "img/pizzas/" + archivo + ".webp", esp });
+
 const TAMANOS = [
-  { id: "chica", nombre: "Chicas", cm: 24, rebanadas: 6, precio: 209, foto: "img/pepperoni.webp" },
-  { id: "mediana", nombre: "Medianas", cm: 30, rebanadas: 8, precio: 295, foto: "img/pollo-bbq.webp" },
-  { id: "grande", nombre: "Grandes", cm: 35, rebanadas: 8, precio: 359, foto: "img/joes-especial.webp" },
-  { id: "familiar", nombre: "Familiares", cm: 42, rebanadas: 12, precio: 439, foto: "img/dedos-aguacate.webp" }
+  { id: "chica", nombre: "Chicas", cm: 24, rebanadas: 6, precio: 209, fotos: [F("chica-pepperoni", "Pepperoni"), F("chica-hawaiana-especial", "Hawaiana especial")] },
+  { id: "mediana", nombre: "Medianas", cm: 30, rebanadas: 8, precio: 295, fotos: [F("mediana-carnes-frias", "Carnes frías"), F("mediana-ranchera", "Ranchera"), F("mediana-carnes-frias-2", "Carnes frías")] },
+  { id: "grande", nombre: "Grandes", cm: 35, rebanadas: 8, precio: 359, fotos: [F("grande-pepperoni-especial", "Pepperoni especial"), F("grande-pastor", "Al pastor"), F("grande-cubana", "Cubana"), F("grande-pepperoni", "Pepperoni")] },
+  { id: "familiar", nombre: "Familiares", cm: 42, rebanadas: 12, precio: 439, fotos: [F("familiar-bienvenida", "Bienvenida especial")] }
 ];
 
 const CATEGORIAS = [
@@ -433,14 +446,15 @@ const CATEGORIAS = [
 ];
 
 const PRODUCTOS = [
-  { id: "mega", cat: "especiales", nombre: "Pizza Mega", etiqueta: "24 rebanadas", detalle: "35 x 52 cm, 4 especialidades, orilla rellena de queso Philadelphia y refresco de 1.75 L.", precio: 409, foto: "img/mega-cuatro.webp", elegir: 4 },
-  { id: "dedos", cat: "especiales", nombre: "Pizza de Dedos", etiqueta: "Orilla rellena", detalle: "Tamaño familiar, 12 rebanadas, 2 especialidades, orilla rellena de queso Philadelphia y refresco de 1.75 L.", precio: 349, foto: "img/dedos-chorizo.webp", elegir: 2 },
-  { id: "barra", cat: "especiales", nombre: "Pizza Barra", etiqueta: "20 x 52 cm", detalle: "12 rebanadas, 2 especialidades, orilla rellena de queso Philadelphia y refresco de sabor de 2 L.", precio: 285, foto: "img/mega-aguacate.webp", elegir: 2 },
-  ...TAMANOS.map(t => ({ id: "2x1-" + t.id, cat: "dosxuno", nombre: "2 " + t.nombre, etiqueta: "2x1", detalle: t.cm + " cm, " + t.rebanadas + " rebanadas cada una. Elige 2 especialidades.", precio: t.precio, foto: t.foto, elegir: 2 })),
-  { id: "p1", cat: "paquetes", nombre: "Paquete 1", etiqueta: "El más barato", detalle: "1 pizza grande Hawaiana o Pepperoni.", precio: 179, foto: "img/pepperoni.webp", elegir: 1, opciones: ["Hawaiana", "Pepperoni"] },
-  { id: "p2", cat: "paquetes", nombre: "Paquete 2", etiqueta: "Con papas", detalle: "1 pizza grande de cualquier especialidad, refresco Mundet de 2 L y 1 orden de papas a la francesa.", precio: 319, foto: "img/pollo-bbq.webp", elegir: 1 },
-  { id: "p3", cat: "paquetes", nombre: "Paquete 3", etiqueta: "Para la fiesta", detalle: "3 pizzas grandes de cualquier especialidad y 1 refresco de 2 L.", precio: 465, foto: "img/mega-surtida.webp", elegir: 3 },
-  { id: "p4", cat: "paquetes", nombre: "Paquete 4", etiqueta: "Con spaghetti", detalle: "1 pizza familiar de cualquier especialidad, 1 spaghetti gratinado y 1 refresco de 2 L.", precio: 359, foto: "img/dedos-aguacate.webp", elegir: 1 }
+  { id: "mega", cat: "especiales", nombre: "Pizza Mega", etiqueta: "24 rebanadas", detalle: "35 x 52 cm, 4 especialidades, orilla rellena de queso Philadelphia y refresco de 1.75 L.", precio: 409, elegir: 4, fotos: [F("mega-pastor-bbq-ranchera-hawaiana", "Pastor, pollo BBQ, ranchera y hawaiana"), F("mega-pepperoni-pastor-cubana-hawaiana", "Pepperoni, pastor, cubana y hawaiana"), F("mega-carnes-mafiosa-hawaiana-pepperoni", "Carnes frías, mafiosa, hawaiana y pepperoni")] },
+  { id: "dedos", cat: "especiales", nombre: "Pizza de Dedos", etiqueta: "Orilla rellena", detalle: "Tamaño familiar, 12 rebanadas, 2 especialidades, orilla rellena de queso Philadelphia y refresco de 1.75 L.", precio: 349, elegir: 2, fotos: [F("dedos-pastor-premium", "Mitad pastor y mitad premium"), F("dedos-pepperoni-hawaiana", "Pepperoni y hawaiana")] },
+  { id: "barra", cat: "especiales", nombre: "Pizza Barra", etiqueta: "20 x 52 cm", detalle: "12 rebanadas, 2 especialidades, orilla rellena de queso Philadelphia y refresco de sabor de 2 L.", precio: 285, elegir: 2, fotos: [F("barra-pepperoni", "Pepperoni"), F("barra-ranchera-pastor", "Ranchera y pastor")] },
+  { id: "corazon", cat: "especiales", nombre: "Pizza Corazón", etiqueta: "Nueva", detalle: "En forma de corazón, con orilla y 1 especialidad.", precio: 249, elegir: 1, fotos: [F("corazon-hawaiana", "Hawaiana")] },
+  ...TAMANOS.map(t => ({ id: "2x1-" + t.id, cat: "dosxuno", nombre: "2 " + t.nombre, etiqueta: "2x1", detalle: t.cm + " cm, " + t.rebanadas + " rebanadas cada una. Elige 2 especialidades.", precio: t.precio, fotos: t.fotos, elegir: 2 })),
+  { id: "p1", cat: "paquetes", nombre: "Paquete 1", etiqueta: "El más barato", detalle: "1 pizza grande Hawaiana o Pepperoni.", precio: 179, elegir: 1, opciones: ["Hawaiana", "Pepperoni"], fotos: [F("grande-pepperoni", "Pepperoni")] },
+  { id: "p2", cat: "paquetes", nombre: "Paquete 2", etiqueta: "Con papas", detalle: "1 pizza grande de cualquier especialidad, refresco Mundet de 2 L y 1 orden de papas a la francesa.", precio: 319, elegir: 1, fotos: [F("grande-pastor", "Pizza grande")] },
+  { id: "p3", cat: "paquetes", nombre: "Paquete 3", etiqueta: "Para la fiesta", detalle: "3 pizzas grandes de cualquier especialidad y 1 refresco de 2 L.", precio: 465, elegir: 3, fotos: [F("grande-cubana", "Pizzas grandes"), F("grande-pepperoni-especial", "Pizzas grandes")] },
+  { id: "p4", cat: "paquetes", nombre: "Paquete 4", etiqueta: "Con spaghetti", detalle: "1 pizza familiar de cualquier especialidad, 1 spaghetti gratinado y 1 refresco de 2 L.", precio: 359, elegir: 1, fotos: [F("familiar-bienvenida", "Pizza familiar")] }
 ];
 
 const $ = id => document.getElementById(id);
@@ -498,7 +512,11 @@ function pintarCarrusel() {
   const lista = PRODUCTOS.filter(p => p.cat === catActual);
   $("carrusel").innerHTML = lista.map((p, i) => `
     <article class="producto" style="animation-delay:${i * 60}ms">
-      <div class="foto"><img src="${p.foto}" alt="${p.nombre}" loading="lazy" width="900" height="900"><span>${p.etiqueta}</span></div>
+      <div class="foto">
+        <span>${p.etiqueta}</span>
+        <div class="fotos">${p.fotos.map(f => `<figure><img src="${f.src}" alt="${p.nombre} ${f.esp}" loading="lazy" draggable="false"><figcaption>${f.esp}</figcaption></figure>`).join("")}</div>
+        ${p.fotos.length > 1 ? `<div class="puntos">${p.fotos.map((_, j) => `<button class="${j === 0 ? "activo" : ""}" data-punto="${j}" aria-label="Foto ${j + 1}"><i></i></button>`).join("")}</div>` : ""}
+      </div>
       <div class="cuerpo">
         <div class="titulo">${p.nombre}</div>
         <p>${p.detalle}</p>
@@ -506,6 +524,16 @@ function pintarCarrusel() {
       </div>
     </article>`).join("");
   $("carrusel").scrollLeft = 0;
+  $("carrusel").querySelectorAll(".producto .foto").forEach(caja => {
+    const tira = caja.querySelector(".fotos");
+    const puntos = caja.querySelectorAll("[data-punto]");
+    if (!puntos.length) return;
+    puntos.forEach(b => b.addEventListener("click", () => tira.scrollTo({ left: tira.clientWidth * +b.dataset.punto })));
+    tira.addEventListener("scroll", () => {
+      const n = Math.round(tira.scrollLeft / tira.clientWidth);
+      puntos.forEach((b, j) => b.classList.toggle("activo", j === n));
+    }, { passive: true });
+  });
   $("carrusel").querySelectorAll("[data-agregar]").forEach(b => b.addEventListener("click", () => abrirElegir(PRODUCTOS.find(p => p.id === b.dataset.agregar))));
 }
 
@@ -526,7 +554,7 @@ function agregar(producto, especialidades) {
   if (existente) {
     existente.cantidad++;
   } else {
-    pedido.push({ clave, id: producto.id, nombre: producto.cat === "dosxuno" ? "2x1 de " + producto.nombre : producto.nombre, precio: producto.precio, foto: producto.foto, especialidades, cantidad: 1 });
+    pedido.push({ clave, id: producto.id, nombre: producto.cat === "dosxuno" ? "2x1 de " + producto.nombre : producto.nombre, precio: producto.precio, foto: producto.fotos[0].src, especialidades, cantidad: 1 });
   }
   guardar();
   pintarPedido(true);
