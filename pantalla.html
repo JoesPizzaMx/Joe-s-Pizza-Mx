@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Joe's Pizza | Pantalla</title>
+<link rel="icon" href="img/icono.png">
+<style>
+@font-face{font-family:"Bebas Neue";src:url(fuentes/bebas-neue.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;src:url(fuentes/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url(fuentes/inter-600.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;src:url(fuentes/inter-800.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden}
+body{cursor:none;font-family:Inter,system-ui,sans-serif;color:#fff}
+.escena{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:radial-gradient(circle at 30% 52%,#4a1414 0%,#1c1010 45%,#0b0b0b 100%)}
+.arriba{position:absolute;left:0;right:0;top:0;height:130px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;z-index:5}
+.arriba img{height:96px;width:auto}
+.estado{display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;padding:12px 28px;border-radius:999px}
+.estado.abierto{background:rgba(37,211,102,.14);color:#25d366}
+.estado.cerrado{background:rgba(255,195,0,.14);color:#ffc300}
+.estado i{width:16px;height:16px;border-radius:50%;background:currentColor;animation:brillo 2s ease-in-out infinite}
+.diapo{position:absolute;left:0;top:130px;width:1920px;height:830px;display:flex;align-items:center;opacity:0;transform:translateX(80px);transition:opacity .8s ease,transform .8s ease}
+.diapo.actual{opacity:1;transform:translateX(0)}
+.diapo.antes{transform:translateX(-80px)}
+.foto{width:1000px;height:830px;display:flex;align-items:center;justify-content:center;position:relative}
+.foto .sombra{position:absolute;width:760px;height:140px;bottom:120px;left:120px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.65),rgba(0,0,0,0) 70%)}
+.foto img{max-width:820px;max-height:640px;width:auto;height:auto;filter:drop-shadow(0 40px 30px rgba(0,0,0,.6));position:relative;animation:flotar 4s ease-in-out infinite}
+.texto{width:860px;padding-right:64px;display:flex;flex-direction:column;gap:10px}
+.etiquetas{display:flex;gap:14px}
+.etiquetas span{background:#ffc300;color:#111;font-weight:800;font-size:32px;padding:8px 24px;border-radius:999px}
+.etiquetas span.nueva{background:#d62828;color:#fff}
+.nombre{font-family:"Bebas Neue",Impact,sans-serif;font-size:160px;line-height:.9;letter-spacing:2px;margin-top:12px}
+.especialidad{font-size:36px;color:#ffc300;font-weight:800}
+.detalle{font-size:30px;color:#d4d4d4;line-height:1.35;margin-top:6px}
+.precio{display:flex;align-items:flex-end;gap:18px;margin-top:18px}
+.precio b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:250px;line-height:.8;color:#ffc300}
+.precio small{font-size:30px;font-weight:800;padding-bottom:22px}
+.puntos{position:absolute;right:64px;top:168px;display:flex;gap:10px;z-index:5}
+.puntos span{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.3);transition:width .5s,background .5s}
+.puntos span.actual{width:48px;background:#ffc300}
+.abajo{position:absolute;left:0;right:0;bottom:0;height:120px;background:#d62828;overflow:hidden;display:flex;align-items:center;z-index:5}
+.cinta{display:flex;white-space:nowrap;font-family:"Bebas Neue",Impact,sans-serif;font-size:58px;letter-spacing:2px;animation:cinta 30s linear infinite}
+.cinta span{padding-right:80px}
+.ayuda{position:fixed;left:50%;top:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#111;font-weight:800;font-size:18px;padding:12px 22px;border-radius:999px;z-index:10;transition:opacity .5s}
+.ayuda.oculta{opacity:0;pointer-events:none}
+@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@keyframes cinta{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes brillo{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.foto img,.estado i{animation:none}.diapo{transition:opacity .8s ease;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="escena" id="escena">
+<div class="arriba">
+<img src="img/logo.webp" alt="Joe's Pizza">
+<div class="estado" id="estado"><i></i><span></span></div>
+</div>
+<div id="diapos"></div>
+<div class="puntos" id="puntos"></div>
+<div class="abajo">
+<div class="cinta" id="cinta"></div>
+</div>
+</div>
+<div class="ayuda" id="ayuda">Toca la pantalla para verla completa</div>
+
+<script>
+const DIAPOS = [
+  { etiqueta: "2x1", nombre: "2 Pizzas Grandes", especialidad: "Cubana o la que tú elijas", detalle: "35 cm · 8 rebanadas cada una · cualquier especialidad", precio: 359, nota: "las dos", foto: "img/pizzas/grande-cubana.webp" },
+  { etiqueta: "Especial", nombre: "Pizza Mega", especialidad: "Pastor, pollo BBQ, ranchera y hawaiana", detalle: "35 x 52 cm · 24 rebanadas · 4 especialidades · orilla rellena de queso + refresco 1.75 L", precio: 409, nota: "", foto: "img/pizzas/mega-pastor-bbq-ranchera-hawaiana.webp" },
+  { etiqueta: "Especial", nombre: "Pizza de Dedos", especialidad: "Mitad pastor y mitad premium", detalle: "Familiar · 12 rebanadas · orilla rellena de queso + refresco 1.75 L", precio: 349, nota: "", foto: "img/pizzas/dedos-pastor-premium.webp" },
+  { etiqueta: "Especial", nueva: true, nombre: "Pizza Corazón", especialidad: "Hawaiana o la que tú elijas", detalle: "En forma de corazón · con orilla · 1 especialidad", precio: 249, nota: "", foto: "img/pizzas/corazon-hawaiana.webp" },
+  { etiqueta: "Especial", nombre: "Pizza Barra", especialidad: "Ranchera y pastor", detalle: "20 x 52 cm · 12 rebanadas · 2 especialidades · refresco 2 L", precio: 285, nota: "", foto: "img/pizzas/barra-ranchera-pastor.webp" },
+  { etiqueta: "2x1", nombre: "2 Pizzas Familiares", especialidad: "Bienvenida especial o la que tú elijas", detalle: "42 cm · 12 rebanadas cada una", precio: 439, nota: "las dos", foto: "img/pizzas/familiar-bienvenida.webp" },
+  { etiqueta: "2x1", nombre: "2 Pizzas Chicas", especialidad: "Hawaiana especial o la que tú elijas", detalle: "24 cm · 6 rebanadas cada una", precio: 209, nota: "las dos", foto: "img/pizzas/chica-hawaiana-especial.webp" }
+];
+
+const CINTA = "Servicio a domicilio sin costo extra · WhatsApp 56 5247 8590 · Tel. 55 9668 0638 · Pide en joespizzamx.com · Efectivo o transferencia · ";
+const parametros = new URLSearchParams(location.search);
+const SEGUNDOS = Math.max(3, Math.min(30, +parametros.get("s") || 6));
+const $ = id => document.getElementById(id);
+let actual = 0;
+
+function ajustar() {
+  const escala = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const e = $("escena");
+  e.style.transform = `scale(${escala})`;
+  e.style.left = (innerWidth - 1920 * escala) / 2 + "px";
+  e.style.top = (innerHeight - 1080 * escala) / 2 + "px";
+}
+
+function pintar() {
+  $("diapos").innerHTML = DIAPOS.map((d, i) => `
+    <div class="diapo">
+      <div class="foto"><div class="sombra"></div><img src="${d.foto}" alt="${d.nombre}"></div>
+      <div class="texto">
+        <div class="etiquetas"><span>${d.etiqueta}</span>${d.nueva ? '<span class="nueva">NUEVA</span>' : ""}</div>
+        <div class="nombre">${d.nombre}</div>
+        <div class="especialidad">${d.especialidad}</div>
+        <div class="detalle">${d.detalle}</div>
+        <div class="precio"><b>$${d.precio}</b>${d.nota ? `<small>${d.nota}</small>` : ""}</div>
+      </div>
+    </div>`).join("");
+  $("puntos").innerHTML = DIAPOS.map(() => "<span></span>").join("");
+  $("cinta").innerHTML = `<span>${CINTA}</span><span>${CINTA}</span>`;
+}
+
+function mostrar() {
+  document.querySelectorAll(".diapo").forEach((d, i) => {
+    d.classList.toggle("actual", i === actual);
+    d.classList.toggle("antes", i < actual);
+  });
+  document.querySelectorAll(".puntos span").forEach((p, i) => p.classList.toggle("actual", i === actual));
+}
+
+function pintarEstado() {
+  const partes = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const min = +partes.find(p => p.type === "hour").value * 60 + +partes.find(p => p.type === "minute").value;
+  const abierto = min >= 720 && min < 1350;
+  $("estado").className = "estado " + (abierto ? "abierto" : "cerrado");
+  $("estado").querySelector("span").textContent = abierto ? "Abierto hasta las 10:30 pm" : "Abrimos a las 12:00 pm";
+}
+
+function pantallaCompleta() {
+  const el = document.documentElement;
+  if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  $("ayuda").classList.add("oculta");
+}
+
+pintar();
+ajustar();
+mostrar();
+pintarEstado();
+addEventListener("resize", ajustar);
+document.addEventListener("click", pantallaCompleta);
+document.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") pantallaCompleta(); });
+setTimeout(() => $("ayuda").classList.add("oculta"), 8000);
+setInterval(() => { actual = (actual + 1) % DIAPOS.length; mostrar(); }, SEGUNDOS * 1000);
+setInterval(pintarEstado, 60000);
+let versionInicial = null;
+async function revisarCambios() {
+  try {
+    const texto = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
+    if (versionInicial === null) versionInicial = texto;
+    else if (texto !== versionInicial) location.reload();
+  } catch (e) {}
+}
+revisarCambios();
+setInterval(revisarCambios, 15 * 60 * 1000);
+</script>
+</body>
+</html>
